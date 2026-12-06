@@ -134,14 +134,14 @@ export function buildPass(p, t) {
     <div class="bp-route">${PLANE}</div>
     <div class="f" style="left:384px;top:176px;width:150px"><span>To</span><em>RMP</em><u>ROVER MOOT, PURBACHAL</u></div>
 
-    ${fld("Unit", p.unit, 24, 292, 306, pick(p.unit, [[34, 16], [99, 13]]))}
-    ${fld("Type", p.type, 344, 292, 110, 16)}
-    ${fld("Sex", p.sex, 466, 292, 66, 16)}
+    ${fld("Unit", p.unit, 24, 292, 286, pick(p.unit, [[32, 16], [99, 13]]))}
+    ${fld("Type", p.type, 322, 292, 120, pick(p.type, [[11, 15], [99, 13.5]]))}
+    ${fld("Sex", p.sex, 454, 292, 80, 15)}
 
-    ${fld("Gate", t.gate, 24, 352, 70)}
-    ${fld("Boarding time", "09:00 AM", 104, 352, 120, 17)}
-    ${fld("Departure", "09:30 AM", 232, 352, 120, 17)}
-    ${fld("BS ID", p.bsId, 362, 352, 76, 17)}
+    ${fld("Gate", t.gate, 24, 352, 58)}
+    ${fld("Boarding time", "09:00 AM", 94, 352, 114, 16)}
+    ${fld("Departure", "09:30 AM", 218, 352, 112, 16)}
+    ${fld("BS ID", p.bsId, 340, 352, 96, pick(p.bsId, [[7, 16], [99, 13.5]]))}
 
     <div class="bp-bar" style="left:24px;top:402px">${barcodeSVG(seed, 400, 26, "#2a1214")}</div>
     <div class="bp-stamp">${stamp("#0a5a43", 112)}</div>
