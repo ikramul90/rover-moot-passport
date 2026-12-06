@@ -49,7 +49,7 @@ a { color: inherit; }
 /* ===== Hero ===== */
 .hero {
   background: var(--green-deep); color: var(--paper); overflow: hidden;
-  min-height: calc(100vh - 69px); min-height: calc(100svh - 69px);
+  min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center;
 }
 .hero .wrap {
