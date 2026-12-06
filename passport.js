@@ -1,6 +1,6 @@
 import { db, doc, setDoc, serverTimestamp } from "./firebase.js";
 import {
-  $, genPassportNo, todayLocal, resizePhoto, fitCard, openFull, exportPdf, withTimeout, setMsg
+  $, genPassportNo, todayLocal, fmtDate, resizePhoto, fitCard, openFull, exportPdf, exportPng, withTimeout, setMsg
 } from "./common.js";
 import { buildPassport, PASSPORT_SIZE } from "./cards.js";
 
@@ -9,9 +9,11 @@ const els = {
   name: $("#name"), unit: $("#unit"), sex: $("#sex"), type: $("#type"), district: $("#district"),
   bsid: $("#bsid"), issue: $("#issue"), until: $("#until"), photo: $("#photo")
 };
-const state = { photo: "", passportNo: "", saved: false };
+const UNTIL = "2026-12-29"; // the same for everyone
+const state = { photo: "", passportNo: "", saved: false, issueDate: todayLocal() };
 
-els.issue.value = todayLocal();
+els.issue.value = fmtDate(state.issueDate);
+els.until.value = fmtDate(UNTIL);
 
 function readData() {
   return {
@@ -22,8 +24,8 @@ function readData() {
     type: els.type.value,
     district: els.district.value.trim(),
     bsId: els.bsid.value.trim().toUpperCase(),
-    issueDate: els.issue.value,
-    validUntil: els.until.value,
+    issueDate: state.issueDate,
+    validUntil: UNTIL,
     photo: state.photo
   };
 }
@@ -70,7 +72,6 @@ function validate() {
   if (!/[A-Za-z]/.test(d.name)) return "Write your name in English letters (A to Z).";
   if (!form.checkValidity()) { form.reportValidity(); return "Please fill in every field."; }
   if (!state.photo) return "Please add your photo.";
-  if (d.validUntil < d.issueDate) return "Valid until must be after the date of issue.";
   return "";
 }
 
@@ -81,6 +82,8 @@ form.addEventListener("submit", async (e) => {
   if (problem) { setMsg($("#msg"), problem, "error"); return; }
 
   const btn = $("#submit");
+  state.issueDate = todayLocal(); // use the real date at the moment of saving
+  els.issue.value = fmtDate(state.issueDate);
   btn.disabled = true;
   setMsg($("#msg"), "Saving your passport...");
 
@@ -144,4 +147,18 @@ $("#download").addEventListener("click", async () => {
   }
   b.disabled = false;
   b.textContent = "Download passport PDF";
+});
+
+$("#downloadPng").addEventListener("click", async () => {
+  const b = $("#downloadPng");
+  b.disabled = true;
+  b.textContent = "Preparing PNG...";
+  try {
+    await exportPng(() => buildPassport(readData()), `Passport-${state.passportNo}.png`);
+    setMsg($("#msg2"), "");
+  } catch (err) {
+    setMsg($("#msg2"), err.message, "error");
+  }
+  b.disabled = false;
+  b.textContent = "Download passport PNG";
 });

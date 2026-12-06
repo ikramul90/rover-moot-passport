@@ -155,3 +155,6 @@ a { color: inherit; }
   .cover, .slip { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== Footer credit ===== */
+.site-footer .credit { flex-basis: 100%; margin: 0.4rem 0 0; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,.16); color: #e6f2ec; font-size: 0.95rem; }

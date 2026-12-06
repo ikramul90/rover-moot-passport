@@ -89,13 +89,14 @@
     <div class="row2">
       <div class="field">
         <label for="issue">Date of issue</label>
-        <input id="issue" name="issue" type="date" required>
+        <input id="issue" class="locked" type="text" readonly tabindex="-1">
       </div>
       <div class="field">
         <label for="until">Valid until</label>
-        <input id="until" name="until" type="date" value="2026-12-29" required>
+        <input id="until" class="locked" type="text" readonly tabindex="-1">
       </div>
     </div>
+    <p class="hint" style="margin:-0.4rem 0 1rem">Both dates are set automatically. Issue date is today.</p>
 
     <div class="photo-row field">
       <div class="photo-thumb" id="thumb" aria-hidden="true"></div>
@@ -104,7 +105,7 @@
         <input id="photo" name="photo" type="file" accept="image/*" required>
       </div>
     </div>
-    <p class="hint" style="margin:-0.4rem 0 1rem">A clear photo of your face. It is cropped to portrait automatically.</p>
+    <p class="hint" style="margin:-0.4rem 0 1rem">A clear photo of your face. It is cropped to a square automatically.</p>
 
     <button class="btn block" id="submit" type="submit">Save and create passport</button>
     <p class="msg" id="msg" role="status" hidden></p>
@@ -119,6 +120,7 @@
       </div>
       <div class="btn-stack">
         <button class="btn" id="download" type="button">Download passport PDF</button>
+        <button class="btn ghost block" id="downloadPng" type="button">Download passport PNG</button>
         <a class="btn ghost block" id="toPass" href="pass.html">Next: get your boarding pass</a>
       </div>
       <p class="note">Write down your passport number. You need it for the boarding pass and for verification.</p>
@@ -136,6 +138,7 @@
   <div class="wrap">
     <span>12th National Rover Moot 2026, Purbachal, Dhaka</span>
     <span>19 to 27 December 2026</span>
+    <p class="credit">A fun project by Ikramul Alam Chowdhury, BS ID ZF 2088, Moulvibazar Govt. College Rover Scout Group.</p>
   </div>
 </footer>
 

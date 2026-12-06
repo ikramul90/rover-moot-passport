@@ -1,7 +1,7 @@
 import { db, doc, getDoc, serverTimestamp } from "./firebase.js";
 import { writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
-  $, rnd, normalizePassportNo, fitCard, openFull, exportPdf, withTimeout, setMsg
+  $, rnd, normalizePassportNo, fitCard, openFull, exportPdf, exportPng, withTimeout, setMsg
 } from "./common.js";
 import { buildPass, PASS_SIZE } from "./cards.js";
 
@@ -103,6 +103,21 @@ $("#download").addEventListener("click", async () => {
   }
   b.disabled = false;
   b.textContent = "Download boarding pass PDF";
+});
+
+$("#downloadPng").addEventListener("click", async () => {
+  if (!current) return;
+  const b = $("#downloadPng");
+  b.disabled = true;
+  b.textContent = "Preparing PNG...";
+  try {
+    await exportPng(() => buildPass(current.passport, current.ticket), `BoardingPass-${current.passport.passportNo}.png`);
+    setMsg($("#msg2"), "");
+  } catch (err) {
+    setMsg($("#msg2"), err.message, "error");
+  }
+  b.disabled = false;
+  b.textContent = "Download boarding pass PNG";
 });
 
 // If we arrived from the passport page, look it up straight away.

@@ -87,8 +87,8 @@ export function barcodeSVG(seed, w, h, color = "#222") {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${bars}</svg>`;
 }
 
-// ---- Photo: crop to 3:4 and shrink so it fits in the database ----
-export function resizePhoto(file, outW = 300, outH = 400) {
+// ---- Photo: crop to a square and shrink so it fits in the database ----
+export function resizePhoto(file, outW = 400, outH = 400) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
@@ -139,11 +139,10 @@ export function openFull(buildNode) {
   dlg.showModal();
 }
 
-// ---- PDF download ----
-export async function exportPdf(buildNode, w, h, filename) {
-  if (!window.html2canvas || !window.jspdf) throw new Error("PDF tools did not load. Check your internet and reload.");
+// ---- Draw a card to a canvas (used by the PDF and PNG downloads) ----
+async function capture(buildNode) {
+  if (!window.html2canvas) throw new Error("Download tools did not load. Check your internet and reload.");
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
-
   const holder = document.createElement("div");
   holder.style.cssText = "position:fixed;left:-10000px;top:0;";
   const node = buildNode();
@@ -151,15 +150,36 @@ export async function exportPdf(buildNode, w, h, filename) {
   holder.appendChild(node);
   document.body.appendChild(holder);
   try {
-    const canvas = await window.html2canvas(node, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
-    const pdf = new window.jspdf.jsPDF({
-      unit: "px", format: [w, h], orientation: w > h ? "landscape" : "portrait", hotfixes: ["px_scaling"]
-    });
-    pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, w, h);
-    pdf.save(filename);
+    return await window.html2canvas(node, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
   } finally {
     holder.remove();
   }
+}
+
+// ---- PDF download ----
+export async function exportPdf(buildNode, w, h, filename) {
+  if (!window.jspdf) throw new Error("PDF tools did not load. Check your internet and reload.");
+  const canvas = await capture(buildNode);
+  const pdf = new window.jspdf.jsPDF({
+    unit: "px", format: [w, h], orientation: w > h ? "landscape" : "portrait", hotfixes: ["px_scaling"]
+  });
+  pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, w, h);
+  pdf.save(filename);
+}
+
+// ---- PNG download ----
+export async function exportPng(buildNode, filename) {
+  const canvas = await capture(buildNode);
+  const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+  if (!blob) throw new Error("Could not create the image.");
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
 // Reject if something takes too long (for example no internet).

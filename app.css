@@ -34,10 +34,11 @@
 .field input:focus, .field select:focus { border-color: var(--green); outline: 2px solid rgba(0,106,78,.25); outline-offset: 0; }
 .theme-red .field input:focus { border-color: var(--red); outline-color: rgba(217,58,63,.25); }
 .field input[type="file"] { padding: 0.55rem; }
+.field input.locked { background: #eef4f0; color: var(--muted); cursor: default; pointer-events: none; }
 .hint { margin: 0; font-size: 0.86rem; color: var(--muted); }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
 .photo-row { display: flex; gap: 1rem; align-items: center; }
-.photo-thumb { flex: none; width: 66px; height: 88px; border-radius: 8px; border: 1.5px dashed var(--line); background: #eef4f0 center / cover no-repeat; }
+.photo-thumb { flex: none; width: 76px; height: 76px; border-radius: 8px; border: 1.5px dashed var(--line); background: #eef4f0 center / cover no-repeat; }
 .photo-row .field { flex: 1; margin: 0; }
 
 .btn.block { width: 100%; text-align: center; }
