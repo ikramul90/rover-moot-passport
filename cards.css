@@ -34,14 +34,14 @@
 .pp-sig i { display: block; border-top: 1.5px solid #36574a; margin-bottom: 5px; }
 .pp-sig span { font-size: 12px; font-weight: 600; color: #36574a; letter-spacing: .04em; }
 
-.pp-head { left: 48px; top: 316px; }
-.pp-head small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #4c6a5e; margin-bottom: 1px; }
-.pp-head h2 { font-size: 50px; font-weight: 800; font-stretch: 118%; letter-spacing: -.01em; line-height: 1.02; color: #006a4e; }
-.pp-logo { left: 530px; top: 314px; width: 66px; height: 66px; }
+.pp-head { left: 48px; top: 312px; }
+.pp-head small { display: block; font-size: 13px; line-height: 1.2; font-weight: 700; letter-spacing: .1em; color: #4c6a5e; margin-bottom: 2px; }
+.pp-head h2 { font-size: 46px; font-weight: 800; font-stretch: 118%; letter-spacing: -.01em; line-height: 1.05; color: #006a4e; }
+.pp-logo { left: 530px; top: 312px; width: 66px; height: 66px; }
 
-.pp-photo { left: 48px; top: 396px; width: 184px; height: 204px; border: 6px solid #fff; border-radius: 10px; object-fit: cover; background: #fff; box-shadow: 0 8px 18px -8px rgba(0,0,0,.35); overflow: hidden; }
+.pp-photo { left: 48px; top: 398px; width: 184px; height: 196px; border: 6px solid #fff; border-radius: 10px; object-fit: cover; background: #fff; box-shadow: 0 8px 18px -8px rgba(0,0,0,.35); overflow: hidden; }
 .pp-nophoto svg { display: block; }
-.pp-pn { left: 48px; top: 612px; width: 184px; }
+.pp-pn { left: 48px; top: 606px; width: 184px; }
 .pp-pn span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4c6a5e; }
 .pp-pn b { display: block; font: 700 15.5px var(--font-mono); color: #0c2a20; margin-top: 2px; }
 
@@ -74,7 +74,7 @@
 
 .bp .f span { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8a5155; }
 .bp .f b { display: block; font-weight: 700; line-height: 1.15; word-break: break-word; }
-.bp .f em { display: block; margin: 2px 0; font-style: normal; font-size: 52px; line-height: 1; font-weight: 800; font-stretch: 115%; color: #c8333a; }
+.bp .f em { display: block; margin: 2px 0 6px; font-style: normal; font-size: 48px; line-height: 1.12; font-weight: 800; font-stretch: 115%; color: #c8333a; }
 .bp .f u { display: block; text-decoration: none; font-size: 11px; font-weight: 600; line-height: 1.25; color: #6d4a4d; }
 
 .bp-route { left: 190px; top: 214px; width: 176px; height: 34px; display: flex; align-items: center; gap: 6px; }
