@@ -112,8 +112,8 @@ export function buildPass(p, t) {
   const date = "19 DEC 2026";
   const seed = p.passportNo + t.flight + t.seat;
 
-  const fld = (label, value, x, y, w, px = 19) =>
-    `<div class="f" style="left:${x}px;top:${y}px;width:${w}px"><span>${label}</span><b style="font-size:${px}px">${up(value)}</b></div>`;
+  const fld = (label, value, x, y, w, px = 19, cls = "") =>
+    `<div class="f${cls ? " " + cls : ""}" style="left:${x}px;top:${y}px;width:${w}px"><span>${label}</span><b style="font-size:${px}px">${up(value)}</b></div>`;
 
   el.innerHTML = `
     <img class="bp-map" src="bd-map.png" alt="">
@@ -134,17 +134,17 @@ export function buildPass(p, t) {
     <div class="bp-route">${PLANE}</div>
     <div class="f" style="left:384px;top:176px;width:150px"><span>To</span><em>RMP</em><u>ROVER MOOT, PURBACHAL</u></div>
 
-    ${fld("Unit", p.unit, 24, 292, 286, pick(p.unit, [[32, 16], [99, 13]]))}
-    ${fld("Type", p.type, 322, 292, 120, pick(p.type, [[11, 15], [99, 13.5]]))}
-    ${fld("Sex", p.sex, 454, 292, 80, 15)}
+    ${fld("Unit", p.unit, 24, 292, 276, pick(p.unit, [[30, 16], [99, 13]]))}
+    ${fld("Type", p.type, 312, 292, 114, pick(p.type, [[11, 15], [99, 13.5]]))}
+    ${fld("Sex", p.sex, 438, 292, 96, 15, "nw")}
 
     ${fld("Gate", t.gate, 24, 352, 58)}
-    ${fld("Boarding time", "09:00 AM", 94, 352, 114, 16)}
-    ${fld("Departure", "09:30 AM", 218, 352, 112, 16)}
-    ${fld("BS ID", p.bsId, 340, 352, 96, pick(p.bsId, [[7, 16], [99, 13.5]]))}
+    ${fld("Boarding time", "09:00 AM", 92, 352, 112, 16)}
+    ${fld("Departure", "09:30 AM", 214, 352, 112, 16)}
+    ${fld("BS ID", p.bsId, 336, 352, 100, pick(p.bsId, [[8, 16], [99, 13.5]]), "nw")}
 
     <div class="bp-bar" style="left:24px;top:402px">${barcodeSVG(seed, 400, 26, "#2a1214")}</div>
-    <div class="bp-stamp">${stamp("#0a5a43", 112)}</div>
+    <div class="bp-stamp">${stamp("#0a5a43", 96)}</div>
 
     <div class="bp-cut"></div>
     <div class="f s" style="left:562px;top:112px;width:178px"><span>Passenger name</span><b style="font-size:${pick(p.name, [[14, 17], [99, 14]])}px">${up(p.name)}</b></div>
