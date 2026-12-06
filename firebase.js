@@ -6,12 +6,12 @@ import {
 
 // TODO: paste YOUR config from Firebase Console > Project settings > Your apps
 const firebaseConfig = {
-  apiKey: "PASTE_HERE",
-  authDomain: "PASTE_HERE",
-  projectId: "PASTE_HERE",
-  storageBucket: "PASTE_HERE",
-  messagingSenderId: "PASTE_HERE",
-  appId: "PASTE_HERE"
+  apiKey: "AIzaSyCl9AIS8rFhg0LSuvZ27-Ds1XlGtzQyhmk",
+  authDomain: "rover-moot-passport.firebaseapp.com",
+  projectId: "rover-moot-passport",
+  storageBucket: "rover-moot-passport.firebasestorage.app",
+  messagingSenderId: "892830198357",
+  appId: "1:892830198357:web:509d9933ef993cf41fc2dc"
 };
 
 const app = initializeApp(firebaseConfig);
