@@ -2,7 +2,7 @@
 // Both are fixed-size designs; the pages scale them to fit small screens.
 import { esc, fmtDate, mrz, qrDataUrl, verifyUrl, barcodeSVG } from "./common.js";
 
-export const PASSPORT_SIZE = { w: 640, h: 740 };
+export const PASSPORT_SIZE = { w: 640, h: 670 };
 export const PASS_SIZE = { w: 760, h: 440 };
 
 let uid = 0;
@@ -56,7 +56,7 @@ export function buildPassport(d) {
 
   const f = (cls, label, value, px) =>
     `<div class="${cls}"><span>${label}</span><b style="font-size:${px}px">${dash(value)}</b></div>`;
-  const half = (v) => pick(v, [[9, 18], [13, 15.5], [99, 13.5]]);
+  const half = (v) => pick(v, [[9, 16], [13, 14], [99, 12.5]]);
 
   el.innerHTML = `
     <div class="pp-topbg"></div>
@@ -81,13 +81,13 @@ export function buildPassport(d) {
     <div class="pp-pn"><span>Passport no.</span><b>${esc(no)}</b></div>
 
     <div class="pp-fields">
-      ${f("full", "Name", d.name, pick(d.name, [[18, 22], [28, 18], [99, 15]]))}
-      ${f("full", "Unit", d.unit, pick(d.unit, [[30, 18], [48, 15], [99, 13.5]]))}
+      ${f("full", "Name", d.name, pick(d.name, [[20, 19], [30, 16], [99, 14]]))}
+      ${f("full", "Unit", d.unit, pick(d.unit, [[34, 16], [52, 13.5], [99, 12]]))}
       ${f("", "Sex", sex, half(sex))}
-      ${f("", "District", d.district, pick(d.district, [[11, 18], [16, 15.5], [99, 13.5]]))}
-      ${f("", "Date of issue", fmtDate(d.issueDate), 16)}
+      ${f("", "District", d.district, pick(d.district, [[13, 16], [18, 14], [99, 12.5]]))}
+      ${f("", "Date of issue", fmtDate(d.issueDate), 14.5)}
       ${f("", "Type", d.type, half(d.type))}
-      ${f("", "Valid until", fmtDate(d.validUntil), 16)}
+      ${f("", "Valid until", fmtDate(d.validUntil), 14.5)}
       ${f("", "BS ID", d.bsId, half(d.bsId))}
     </div>
 
