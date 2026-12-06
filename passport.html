@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create passport | Moot Passport Desk</title>
+  <link rel="icon" href="moot-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="cards.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="moot-logo.png" alt=""><span>Moot Passport Desk</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="passport.html" aria-current="page">Passport</a>
+      <a href="pass.html">Boarding pass</a>
+      <a href="verify.html">Verify</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Create your passport</h1>
+    <p>Fill in the form. The passport on the right updates as you type. You cannot edit it after saving.</p>
+  </div>
+</section>
+
+<main class="wrap workspace">
+
+  <form class="panel" id="form" novalidate>
+    <h2>Your details</h2>
+
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Ikramul Alam Chowdhury" required>
+      <p class="hint">Write in English letters. This is printed on the code lines.</p>
+    </div>
+
+    <div class="field">
+      <label for="unit">Unit name</label>
+      <input id="unit" name="unit" type="text" maxlength="60" placeholder="e.g. Moulvibazar Govt. College Rover Scout Unit-1" required>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex" name="sex" required>
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="type">Type</label>
+        <select id="type" name="type" required>
+          <option value="">Select</option>
+          <option>Participant</option>
+          <option>Volunteer</option>
+          <option>Leader</option>
+          <option>ATAS Member</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="district">District</label>
+      <input id="district" name="district" type="text" list="districts" maxlength="40" placeholder="e.g. Moulvibazar, Sylhet" required>
+      <datalist id="districts">
+        <option value="Bagerhat"><option value="Bandarban"><option value="Barguna"><option value="Barishal"><option value="Bhola"><option value="Bogura"><option value="Brahmanbaria"><option value="Chandpur"><option value="Chapainawabganj"><option value="Chattogram"><option value="Chuadanga"><option value="Cox's Bazar"><option value="Cumilla"><option value="Dhaka"><option value="Dinajpur"><option value="Faridpur"><option value="Feni"><option value="Gaibandha"><option value="Gazipur"><option value="Gopalganj"><option value="Habiganj"><option value="Jamalpur"><option value="Jashore"><option value="Jhalokathi"><option value="Jhenaidah"><option value="Joypurhat"><option value="Khagrachhari"><option value="Khulna"><option value="Kishoreganj"><option value="Kurigram"><option value="Kushtia"><option value="Lakshmipur"><option value="Lalmonirhat"><option value="Madaripur"><option value="Magura"><option value="Manikganj"><option value="Meherpur"><option value="Moulvibazar"><option value="Munshiganj"><option value="Mymensingh"><option value="Naogaon"><option value="Narail"><option value="Narayanganj"><option value="Narsingdi"><option value="Natore"><option value="Netrokona"><option value="Nilphamari"><option value="Noakhali"><option value="Pabna"><option value="Panchagarh"><option value="Patuakhali"><option value="Pirojpur"><option value="Rajbari"><option value="Rajshahi"><option value="Rangamati"><option value="Rangpur"><option value="Satkhira"><option value="Shariatpur"><option value="Sherpur"><option value="Sirajganj"><option value="Sunamganj"><option value="Sylhet"><option value="Tangail"><option value="Thakurgaon">
+      </datalist>
+      <p class="hint">The first 3 letters become your starting airport code on the boarding pass.</p>
+    </div>
+
+    <div class="field">
+      <label for="bsid">BS ID</label>
+      <input id="bsid" name="bsid" type="text" maxlength="12" autocapitalize="characters" placeholder="e.g. CD5348" required>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="issue">Date of issue</label>
+        <input id="issue" name="issue" type="date" required>
+      </div>
+      <div class="field">
+        <label for="until">Valid until</label>
+        <input id="until" name="until" type="date" value="2026-12-29" required>
+      </div>
+    </div>
+
+    <div class="photo-row field">
+      <div class="photo-thumb" id="thumb" aria-hidden="true"></div>
+      <div class="field">
+        <label for="photo">Your photo</label>
+        <input id="photo" name="photo" type="file" accept="image/*" required>
+      </div>
+    </div>
+    <p class="hint" style="margin:-0.4rem 0 1rem">A clear photo of your face. It is cropped to portrait automatically.</p>
+
+    <button class="btn block" id="submit" type="submit">Save and create passport</button>
+    <p class="msg" id="msg" role="status" hidden></p>
+  </form>
+
+  <aside class="preview">
+    <section class="panel result" id="result" hidden>
+      <h2>Your passport is ready</h2>
+      <div class="pno">
+        <code id="pnoText"></code>
+        <button class="btn ghost small" id="copy" type="button">Copy number</button>
+      </div>
+      <div class="btn-stack">
+        <button class="btn" id="download" type="button">Download passport PDF</button>
+        <a class="btn ghost block" id="toPass" href="pass.html">Next: get your boarding pass</a>
+      </div>
+      <p class="note">Write down your passport number. You need it for the boarding pass and for verification.</p>
+      <p class="msg" id="msg2" role="status" hidden></p>
+    </section>
+
+    <p class="preview-title">Live preview</p>
+    <div class="card-fit" id="fit"><div class="scaler" id="scaler"></div></div>
+    <button class="btn ghost small" id="full" type="button" hidden>View full size</button>
+  </aside>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>12th National Rover Moot 2026, Purbachal, Dhaka</span>
+    <span>19 to 27 December 2026</span>
+  </div>
+</footer>
+
+<script type="module" src="passport.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boarding pass | Moot Passport Desk</title>
+  <link rel="icon" href="moot-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="cards.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="theme-red">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="moot-logo.png" alt=""><span>Moot Passport Desk</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="passport.html">Passport</a>
+      <a href="pass.html" aria-current="page">Boarding pass</a>
+      <a href="verify.html">Verify</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Get your boarding pass</h1>
+    <p>Enter your passport number. Your details are filled in from your passport, and your flight, gate and seat are assigned.</p>
+  </div>
+</section>
+
+<main class="wrap" style="padding-block:2.2rem 4rem">
+
+  <form class="panel" id="form" style="max-width:520px" novalidate>
+    <div class="field">
+      <label for="no">Passport number</label>
+      <input id="no" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" placeholder="RMT-2026-123456" required>
+      <p class="hint">You got this number when you created your passport.</p>
+    </div>
+    <button class="btn block" id="go" type="submit">Generate boarding pass</button>
+    <p class="msg" id="msg" role="status" hidden></p>
+    <p class="note">No passport yet? <a href="passport.html">Create one first</a>.</p>
+  </form>
+
+  <section id="out" hidden style="margin-top:2.2rem">
+    <div class="btn-stack" style="max-width:520px;margin-bottom:1.4rem">
+      <button class="btn" id="download" type="button">Download boarding pass PDF</button>
+      <button class="btn ghost" id="full" type="button" hidden>View full size</button>
+    </div>
+    <div class="card-fit" id="fit"><div class="scaler" id="scaler"></div></div>
+    <p class="note" id="tip" hidden>Tip: tap "View full size" to read every detail on your phone.</p>
+    <p class="msg" id="msg2" role="status" hidden style="max-width:520px"></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>12th National Rover Moot 2026, Purbachal, Dhaka</span>
+    <span>19 to 27 December 2026</span>
+  </div>
+</footer>
+
+<script type="module" src="pass.js"></script>
+</body>
+</html>
