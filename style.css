@@ -157,4 +157,18 @@ a { color: inherit; }
 }
 
 /* ===== Footer credit ===== */
-.site-footer .credit { flex-basis: 100%; margin: 0.4rem 0 0; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,.16); color: #e6f2ec; font-size: 0.95rem; }
+.site-footer .credit {
+  flex-basis: 100%; margin: 0.4rem 0 0; padding-top: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,.16); color: #e6f2ec; font-size: 0.95rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem 1.2rem;
+}
+.site-footer .credit span { flex: 1 1 260px; }
+.social { display: flex; align-items: center; gap: 0.6rem; }
+.social a {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,0.1); color: #e6f2ec;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.social a:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+.social svg { width: 18px; height: 18px; fill: currentColor; }
