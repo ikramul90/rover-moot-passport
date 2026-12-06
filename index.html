@@ -55,6 +55,19 @@
     </div>
   </section>
 
+  <section class="stats-band" aria-labelledby="statsHeading">
+    <div class="wrap">
+      <div class="stat-copy">
+        <h2 id="statsHeading">Live passport count</h2>
+        <p>Total Rover Moot passports generated from the database so far.</p>
+      </div>
+      <div class="stat-num">
+        <strong id="passportCount">--</strong>
+        <span>Passports issued</span>
+      </div>
+    </div>
+  </section>
+
   <section class="steps wrap">
     <h2>Three pages, in this order</h2>
 
@@ -108,5 +121,16 @@
   </div>
 </footer>
 
+<script type="module">
+  import { db, doc, getDoc } from "./firebase.js";
+  const el = document.getElementById("passportCount");
+  try {
+    const snap = await getDoc(doc(db, "stats", "counts"));
+    const count = snap.exists() && typeof snap.data().passports === "number" ? snap.data().passports : 0;
+    el.textContent = count.toLocaleString();
+  } catch (_) {
+    el.textContent = "--";
+  }
+</script>
 </body>
 </html>

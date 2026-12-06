@@ -1,4 +1,4 @@
-import { db, doc, setDoc, serverTimestamp } from "./firebase.js";
+import { db, doc, setDoc, serverTimestamp, increment } from "./firebase.js";
 import {
   $, genPassportNo, todayLocal, fmtDate, resizePhoto, fitCard, openFull, exportPdf, exportPng, withTimeout, setMsg
 } from "./common.js";
@@ -100,6 +100,8 @@ form.addEventListener("submit", async (e) => {
           validUntil: d.validUntil, photo: d.photo, createdAt: serverTimestamp()
         }));
         savedNo = no;
+        // Update public total counter without exposing the passports list.
+        setDoc(doc(db, "stats", "counts"), { passports: increment(1) }, { merge: true }).catch(() => {});
       } catch (err) {
         if (/Timed out/.test(err.message)) throw err;
       }

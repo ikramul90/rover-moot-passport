@@ -1,7 +1,7 @@
 // Shared Firebase connection. Every page imports from this file.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getFirestore, doc, getDoc, setDoc, serverTimestamp
+  getFirestore, doc, getDoc, setDoc, serverTimestamp, increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // TODO: paste YOUR config from Firebase Console > Project settings > Your apps
@@ -16,7 +16,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
-export { doc, getDoc, setDoc, serverTimestamp };
+export { doc, getDoc, setDoc, serverTimestamp, increment };
 
 // Look up one passport by its number. Returns the data, or null if not found.
 export async function getPassport(passportNo) {

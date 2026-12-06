@@ -47,10 +47,14 @@ a { color: inherit; }
 .nav a:hover, .nav a[aria-current="page"] { opacity: 1; box-shadow: 0 2px 0 var(--red); }
 
 /* ===== Hero ===== */
-.hero { background: var(--green-deep); color: var(--paper); overflow: hidden; }
+.hero {
+  background: var(--green-deep); color: var(--paper); overflow: hidden;
+  min-height: calc(100vh - 69px); min-height: calc(100svh - 69px);
+  display: flex; align-items: center;
+}
 .hero .wrap {
   display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
-  gap: 3rem; padding-block: 3.5rem 4.5rem;
+  gap: 3rem; padding-block: 2.5rem 3.5rem;
 }
 .hero h1 {
   margin: 0 0 1rem;
@@ -112,6 +116,25 @@ a { color: inherit; }
   from { opacity: 0; translate: 0 40px; }
   to   { opacity: 1; translate: 0 0; }
 }
+
+/* ===== Live passport counter ===== */
+.stats-band { background: #e8f1ec; border-bottom: 1px solid var(--line); }
+.stats-band .wrap {
+  padding-block: 2.6rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.4rem 2.5rem;
+}
+.stat-copy h2 { margin: 0 0 0.25rem; font-size: 1.45rem; font-stretch: 112%; }
+.stat-copy p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.stat-num {
+  display: flex; align-items: baseline; gap: 0.9rem;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 1rem 1.6rem;
+}
+.stat-num strong {
+  font-family: var(--font-mono); font-size: clamp(2rem, 4.5vw, 2.9rem);
+  line-height: 1; font-weight: 700; color: var(--green);
+}
+.stat-num span { font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 
 /* ===== Steps ===== */
 .steps { padding-block: 4rem; }
